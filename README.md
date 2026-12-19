@@ -17,6 +17,7 @@ Office Connect brings team messaging, department communication, an IT Help Desk,
 
 - [Overview](#overview)
 - [Features](#features)
+- [Live Demo](#live-demo)
 - [Screenshots](#screenshots)
 - [Technology stack](#technology-stack)
 - [Architecture](#architecture)
@@ -61,6 +62,15 @@ The complete application is maintained in **`officechat/`**. The repository root
 - Ethiopian and Gregorian calendar support, Ethiopian clock, and holidays.
 - User, department, channel, session, and administrative management.
 - Browser/PWA access, Android companion app, and Windows desktop client.
+
+## Live Demo
+
+| 🖥️ Desktop & Web Walkthrough | 📱 Android Companion App |
+| :---: | :---: |
+| ![Desktop Walkthrough](officechat/docs/screenshots/01-chat.png) | ![Android Companion App](officechat/docs/screenshots/08-phone.png) |
+| **[▶️ Watch Desktop Demo](https://youtu.be)** | **[▶️ Watch Mobile Demo](https://youtube.com)** |
+
+---
 
 ## Screenshots
 
