@@ -2,19 +2,17 @@
   <img src="officechat/public/icon-192.png" alt="Office Connect Logo" width="84" height="84" />
   <h1>Office Connect</h1>
   <p><strong>Self-hosted LAN team messaging, IT helpdesk ticketing, and workplace coordination platform.</strong></p>
-  <br />
-</div>
-Office Connect brings team messaging, department communication, an IT Help Desk, and a shared IT Library into one platform hosted on a Windows PC or server. Staff can connect from a web browser, an installable web app, the Android companion app, or the Windows desktop client.
-
-> **Deployment model:** one office, one server, one local communication platform. The application is designed for use on an organization's LAN and does not require an external cloud service for its core operation.
 
 [![Repository](https://img.shields.io/badge/GitHub-Office--Chat-181717?logo=github)](https://github.com/Fikrab24/Office-Chat)
 [![Runtime](https://img.shields.io/badge/Node.js-%E2%89%A520.11-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Server-Windows-0078D4?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-Proprietary-lightgrey)](#license)
 
----
+  <br />
+</div>
+Office Connect brings team messaging, department communication, an IT Help Desk, and a shared IT Library into one platform hosted on a Windows PC or server. Staff can connect from a web browser, an installable web app, the Android companion app, or the Windows desktop client.
 
+> **Deployment model:** one office, one server, one local communication platform. The application is designed for use on an organization's LAN and does not require an external cloud service for its core operation.
 ## Contents
 
 - [Overview](#overview)
