@@ -32,11 +32,11 @@ $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if (-not $nodeCmd) { throw 'Node.js is not installed. Install the LTS version from nodejs.org (choose "for all users"), open a NEW administrator PowerShell and run this again.' }
 $node = $nodeCmd.Source
 if ($node -match '\\Users\\' -or $node -match '\\AppData\\' -or $node -match '\\\.nvm\\' -or $node -match '\\nvm\\') {
-  throw "Node.js is installed for one user only ($node). The startup task runs as SYSTEM and cannot use it. Install Node.js LTS for all users (normally C:\Program Files\nodejs), open a NEW administrator PowerShell and run this again."
+  throw "Node.js is installed for one user only ($node). The startup task runs as SYSTEM and cannot use it. Install Node.js 22.19+ for all users (normally C:\Program Files\nodejs), open a NEW administrator PowerShell and run this again."
 }
 $ver = (& $node --version).Trim()
 if ($ver -notmatch '^v(\d+)\.(\d+)') { throw "Could not read the Node.js version ($ver)." }
-if ([int]$Matches[1] -lt 20 -or ([int]$Matches[1] -eq 20 -and [int]$Matches[2] -lt 11)) { throw "Node.js $ver is too old. Install Node.js 20.11 or newer (LTS)." }
+if ([int]$Matches[1] -lt 22 -or ([int]$Matches[1] -eq 22 -and [int]$Matches[2] -lt 19)) { throw "Node.js $ver is too old. Install Node.js 22.19 or newer (LTS)." }
 Write-Host "  Node.js $ver at $node"
 [IO.File]::WriteAllText((Join-Path $Root 'node-path.txt'), $node, (New-Object System.Text.UTF8Encoding($false)))
 
