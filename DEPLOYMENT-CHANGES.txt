@@ -1,0 +1,11 @@
+Office Connect deployment package update
+
+1. Message files now live in data/messages rather than the application root.
+2. Message files older than 30 days are moved into data/messages/archive/YYYY-MM.
+3. Both active and archived message files are loaded into the same in-memory message index, preserving history/search behavior.
+4. Legacy root messages.json is imported while the original is retained as a rollback copy.
+5. Standard storage paths: D:\OfficeChat\library and D:\OfficeChat\uploads. Backups: D:\OfficeConnect\Backups.
+6. setup-storage.ps1 copies old library/uploads folders to D: additively and does not delete the source.
+7. Backup script includes the entire data/messages tree and uses additive library mirroring rather than /MIR.
+
+Before production: run npm ci, npm run check, then deploy to a test instance and validate login, messaging, search, file transfer, archive loading, and backup/restore. This package does not migrate a running server automatically.

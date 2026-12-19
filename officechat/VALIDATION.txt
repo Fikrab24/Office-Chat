@@ -1,0 +1,14 @@
+Validation performed for this deployment-package preparation:
+- `npm run check` passed: Node syntax checks for server.js, public/app.js and public/sw.js.
+- Additional JavaScript source files were not runtime-tested.
+- The package includes existing Windows EXE and Android APK files from the supplied source tree; their installation, signatures, compatibility and runtime behavior were not verified in this preparation.
+
+Not performed in this environment:
+- Full application startup/integration test with installed npm dependencies.
+- Windows PowerShell execution of setup-storage.ps1 or install-service.ps1.
+- Migration against the user's live Office Connect data.
+- Real LAN/mobile tests across devices and operating systems.
+- 10 GiB upload/download throughput, interruption, restart and checksum/load tests.
+- TLS certificate renewal or credential rotation.
+
+Before production use, deploy to a test copy, run `npm ci`, run `npm run check`, execute the storage setup, and validate login, messaging, history/search across the 30-day archive boundary, file transfer, backup and restore.

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<title>Office Connect</title>
+<meta name="theme-color" content="#4f46e5" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Office Chat" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<link rel="stylesheet" href="/styles.css" />
+<style id="dept-css"></style>
+</head>
+<body class="noauth" data-view="chats">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol><symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol><symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol><symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4M8 23h8"/></symbol><symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol><symbol id="i-bell-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><path d="M1 1l22 22"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol></defs></svg>
+
+<!-- ============ sign in ============ -->
+<div id="login" class="overlay"><div class="box login-box">
+  <div class="lg-logo"><svg class="ic"><use href="#i-chat"/></svg></div>
+  <h2>Office Connect</h2>
+  <p class="lg-sub">Sign in with the account your administrator created for you.</p>
+  <label for="name-in">Full name</label>
+  <input id="name-in" maxlength="40" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" />
+  <label for="pw-in">Password</label>
+  <input id="pw-in" type="password" autocomplete="current-password" enterkeyhint="go" />
+  <div class="err" id="login-err" role="alert"></div>
+  <button class="primary" id="join-btn" type="button">Sign in</button>
+  <div class="lg-links"><a href="#" id="install-link"><svg class="ic"><use href="#i-phone"/></svg> Install on this device</a><a href="/app/OfficeConnect.apk" id="apk-link" style="display:none" download>Get the Android app</a><a href="#" id="admin-link">Administrator</a></div>
+</div></div>
+
+<!-- ============ app ============ -->
+<div class="app" id="app">
+
+  <nav class="rail" id="rail" aria-label="Main">
+    <div class="rail-logo" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></div>
+    <button type="button" class="rail-btn on" data-view="chats" aria-label="Chats"><span class="ri"><svg class="ic"><use href="#i-chat"/></svg><b id="chat-badge" class="nbadge"></b></span><span class="rl">Chats</span></button>
+    <button type="button" class="rail-btn" data-view="desk" aria-label="Help Desk"><span class="ri"><svg class="ic"><use href="#i-help"/></svg><b id="desk-badge" class="nbadge"></b></span><span class="rl">Help Desk</span></button>
+    <button type="button" class="rail-btn" data-view="lib" aria-label="Library"><span class="ri"><svg class="ic"><use href="#i-folder"/></svg><b id="lib-badge" class="nbadge"></b></span><span class="rl">Library</span></button>
+    <button type="button" class="rail-btn" data-view="cases" aria-label="Client cases"><span class="ri"><svg class="ic"><use href="#i-clipboard"/></svg><b id="cases-badge" class="nbadge"></b></span><span class="rl">Cases</span></button>
+    <button type="button" class="rail-btn rail-more" id="menu-btn" aria-label="Menu"><span class="ri"><svg class="ic"><use href="#i-more"/></svg></span><span class="rl">More</span></button>
+  </nav>
+
+  <div class="shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="sb-title"><h1>Chats</h1><small id="conn">Connecting&hellip;</small></div>
+      <div class="sb-actions">
+        <button id="new-ch" type="button" class="icon-btn" title="New channel" aria-label="New channel"><svg class="ic"><use href="#i-hash"/></svg></button>
+        <button id="new-grp" type="button" class="icon-btn" title="New group" aria-label="New group"><svg class="ic"><use href="#i-users"/></svg></button>
+      </div>
+    </div>
+    <label class="search-box sb-search"><svg class="ic"><use href="#i-search"/></svg><input id="user-search" placeholder="Search chats and people" autocomplete="off" /></label>
+    <div id="datecard" class="datecard" role="button" tabindex="0" aria-label="Open calendar">
+      <div class="dc-top"><span id="dc-greet" class="dc-greet"></span><span class="dc-cal"><svg class="ic"><use href="#i-calendar"/></svg></span></div>
+      <div id="dc-eth" class="dc-eth"></div>
+      <div id="dc-greg" class="dc-greg"></div>
+      <div id="dc-time" class="dc-time"></div>
+      <div id="dc-hol" class="dc-hol" style="display:none"></div>
+    </div>
+    <div id="chat-list" class="chat-list"></div>
+    <div class="me">
+      <div class="mav" id="me-av">?</div>
+      <div class="mi"><div id="me-name">Guest</div><div id="me-dept"></div></div>
+      <select id="status-sel" title="Busy or Away silences normal alerts. Urgent messages still come through." aria-label="My status">
+        <option>Available</option><option>Busy</option><option>Away</option>
+      </select>
+      <button id="me-out" class="icon-btn me-out" type="button" title="Sign out" aria-label="Sign out"><svg class="ic"><use href="#i-logout"/></svg></button>
+      <div class="hidden-proxies">
+        <button id="pw-btn" type="button">Password</button>
+        <button id="admin-btn" type="button">Admin</button>
+        <button id="logout-btn" type="button">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div id="drop">Drop file to share</div>
+
+    <!-- ---- conversation ---- -->
+    <section class="chatview" id="chatview">
+      <header class="head">
+        <button id="back-btn" type="button" class="icon-btn only-m" title="Back" aria-label="Back to chats"><svg class="ic"><use href="#i-left"/></svg></button>
+        <div id="h-av" class="cav"></div>
+        <div class="head-title"><h2 id="ch-title">general</h2><p id="ch-sub"></p></div>
+        <div class="head-actions">
+          <label class="search-box head-search"><svg class="ic"><use href="#i-search"/></svg><input id="search" placeholder="Search this chat" title="Search the full history in this chat. Use from:name or date:today / date:yesterday / date:YYYY-MM-DD" /></label>
+          <button id="search-toggle" type="button" class="icon-btn only-m" aria-label="Search messages"><svg class="ic"><use href="#i-search"/></svg></button>
+          <button id="mute-btn" type="button" class="icon-btn" title="Mute alerts for this chat (urgent still comes through)" aria-label="Mute"><svg class="ic"><use href="#i-bell"/></svg></button>
+          <div class="dd-wrap">
+            <button id="hdr-menu-btn" type="button" class="icon-btn" aria-label="More actions" aria-expanded="false" aria-controls="hdr-dd"><svg class="ic"><use href="#i-more"/></svg></button>
+            <div id="hdr-dd" class="dd-menu" role="menu">
+              <button id="export-btn" type="button" class="dd-item" role="menuitem" title="Download this chat as CSV"><svg class="ic"><use href="#i-download"/></svg><span>Export this chat</span></button>
+              <button id="notify-btn" type="button" class="dd-item" role="menuitem"><svg class="ic"><use href="#i-bell"/></svg><span>Enable desktop alerts</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div id="banner"></div>
+      <div id="pinbar" style="display:none"></div>
+      <div id="messages"></div>
+      <div id="reply-bar" style="display:none"><span id="reply-text"></span><button id="reply-x" type="button" class="icon-btn" aria-label="Cancel reply"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="typing"></div>
+      <div class="qr-bar">
+        <button id="qr-toggle" type="button" class="qr-trigger" aria-expanded="false" aria-controls="qr-pop"><svg class="ic"><use href="#i-zap"/></svg><span>Quick replies</span><span id="qr-count"></span></button>
+        <div id="qr-pop" class="qr-pop" role="dialog" aria-label="Quick replies">
+          <div id="qr-list" class="qr-list"></div>
+          <form id="qr-form" class="qr-add"><input id="qr-new-in" type="text" maxlength="120" placeholder="Add a quick reply..." autocomplete="off" /><button type="submit">Add</button></form>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="cbox">
+          <button id="attach-btn" type="button" class="cb-btn" aria-label="Attach a file" title="Attach a file"><svg class="ic"><use href="#i-clip"/></svg></button>
+          <button id="emo-btn" type="button" class="cb-btn" title="Emoji" aria-label="Emoji"><svg class="ic"><use href="#i-smile"/></svg></button>
+          <input type="file" id="file-in" hidden />
+          <textarea id="msg-in" rows="1" placeholder="Type a message&hellip;" autocomplete="off" maxlength="10000" enterkeyhint="send" autocapitalize="sentences" aria-label="Message"></textarea>
+          <label class="urg" title="The people you write to must answer before they can continue"><input type="checkbox" id="urgent-chk" /> <span>Urgent</span></label>
+          <button id="mic-btn" type="button" class="cb-btn" title="Record a voice message" aria-label="Voice message"><svg class="ic"><use href="#i-mic"/></svg></button>
+          <button id="send-btn" type="button" class="send" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- pages ---- -->
+    <section id="desk" class="page" style="display:none"></section>
+
+    <section id="lib" class="page" style="display:none">
+      <div class="page-head">
+        <div><h1>IT Library</h1><p>Apps, documents and videos shared by the IT team. <span id="lib-stats"></span></p></div>
+        <div class="ph-actions"><label class="search-box"><svg class="ic"><use href="#i-search"/></svg><input id="lib-search" placeholder="Search the library" autocomplete="off" /></label><button id="lib-add" type="button" class="btn pri" style="display:none"><svg class="ic"><use href="#i-plus"/></svg><span>Add item</span></button></div>
+      </div>
+      <div class="page-body">
+        <div id="lib-form" class="panel" style="display:none">
+          <div class="panel-grid">
+            <div class="fld"><label for="lf-title">Title</label><input id="lf-title" maxlength="100" placeholder="Defaults to the file name" /></div>
+            <div class="fld"><label for="lf-cat">Category</label><select id="lf-cat"><option value="">Auto-detect</option><option>Apps &amp; Software</option><option>Documents</option><option>Videos</option><option>Other</option></select></div>
+          </div>
+          <div class="fld"><label for="lf-desc">Description <small>(optional)</small></label><textarea id="lf-desc" rows="2" maxlength="400"></textarea></div>
+          <div class="fld"><label>File <small>up to 10 GB &middot; uploads in fast parallel parts and can resume</small></label>
+            <label class="dropzone" id="lf-drop"><svg class="ic"><use href="#i-upload"/></svg><b id="lf-name">Click to choose a file, or drop it here</b><input type="file" id="lf-file" hidden /></label></div>
+          <div class="panel-foot"><button class="btn ghost-btn" id="lf-cancel" type="button">Cancel</button><button class="btn pri" id="lf-send" type="button">Upload</button></div>
+        </div>
+        <div id="lib-tabs" class="chips"></div>
+        <div id="lib-grid" class="lib-grid"></div>
+      </div>
+    </section>
+
+    <section id="cases" class="page" style="display:none">
+      <div class="page-head">
+        <div><h1>Client cases</h1><p>Payment confirmations, receipts and status updates between teams.</p></div>
+        <div class="ph-actions"><label class="search-box"><svg class="ic"><use href="#i-search"/></svg><input id="case-search" placeholder="Search client or ref" autocomplete="off" /></label>
+          <select id="case-filter"><option value="">All cases</option><option value="open">Open only</option><option value="mine">Waiting on my team</option><option value="done">Closed</option></select>
+          <button id="case-new" type="button" class="btn pri"><svg class="ic"><use href="#i-plus"/></svg><span>New request</span></button></div>
+      </div>
+      <div class="page-body">
+        <div id="case-form" class="panel" style="display:none">
+          <div class="panel-grid">
+            <div class="fld"><label for="cf-client">Client name</label><input id="cf-client" maxlength="80" /></div>
+            <div class="fld"><label for="cf-kind">Request type</label><select id="cf-kind"><option>Payment confirmation</option><option>Invoice / receipt request</option><option>Status update</option></select></div>
+            <div class="fld"><label for="cf-amount">Amount <small>(optional)</small></label><input id="cf-amount" maxlength="30" placeholder="e.g. ETB 250,000" /></div>
+          </div>
+          <div class="fld"><label for="cf-note">Details</label><textarea id="cf-note" rows="2"></textarea></div>
+          <label class="urg wide"><input type="checkbox" id="cf-urgent" /> <span>Require an immediate response from the other team</span></label>
+          <div class="panel-foot"><button class="btn pri" id="case-submit" type="button">Send request</button></div>
+        </div>
+        <div id="case-summary" class="muted small"></div>
+        <div id="case-list"></div>
+        <input type="file" id="case-file" hidden />
+      </div>
+    </section>
+  </main>
+  </div>
+</div>
+
+<!-- ============ dialogs ============ -->
+<div id="urgent" class="overlay" style="display:none" role="alertdialog" aria-modal="true"><div class="box" id="urgent-box">
+  <h2><svg class="ic"><use href="#i-zap"/></svg> Immediate response required</h2><p id="urgent-from"></p>
+  <div id="urgent-text"></div>
+  <label for="urgent-reply">Reply <small>(optional)</small></label><textarea id="urgent-reply" rows="2"></textarea>
+  <button class="primary danger" id="urgent-ack" type="button">Acknowledge &amp; respond</button>
+</div></div>
+
+<div id="chan-modal" class="overlay" style="display:none"><div class="box">
+  <h2>New channel</h2><p>Create a space for a project or task.</p>
+  <label for="chan-name">Name</label><input id="chan-name" maxlength="30" placeholder="e.g. q4-budget" autocomplete="off" />
+  <label>Who can join this channel?</label>
+  <label class="chk"><input type="checkbox" id="chan-all" /> Everyone (all departments, including new ones)</label>
+  <div id="chan-depts"></div>
+  <label for="chan-desc">Description <small>(optional)</small></label><input id="chan-desc" maxlength="100" />
+  <div class="err" id="chan-err"></div>
+  <button class="primary" id="chan-create" type="button">Create channel</button>
+  <button id="chan-cancel" type="button" class="ghost">Cancel</button>
+</div></div>
+
+<div id="grp-modal" class="overlay" style="display:none"><div class="box">
+  <h2>New group</h2><p>Choose the people. Only members can see this chat.</p>
+  <label for="grp-name">Group name</label><input id="grp-name" maxlength="40" placeholder="e.g. Alpha Trading deal" autocomplete="off" />
+  <label>Members</label><div id="grp-people" class="people-pick"></div>
+  <button class="primary" id="grp-create" type="button">Create group</button>
+  <button id="grp-cancel" type="button" class="ghost">Cancel</button>
+</div></div>
+
+<div id="logout-modal" class="overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="logout-title"><div class="box center">
+  <div class="big-ic"><svg class="ic"><use href="#i-logout"/></svg></div>
+  <h2 id="logout-title">Sign out?</h2><p>You will need your name and password to sign in again.</p>
+  <button class="primary danger" id="logout-yes" type="button">Sign out</button>
+  <button id="logout-no" type="button" class="ghost">Stay signed in</button>
+</div></div>
+
+<div id="pw-modal" class="overlay" style="display:none"><div class="box">
+  <h2>Change password</h2><p>Your password is private. Use at least 8 characters.</p>
+  <label for="pw-old">Current password</label><input id="pw-old" type="password" autocomplete="current-password" />
+  <label for="pw-new">New password</label><input id="pw-new" type="password" autocomplete="new-password" />
+  <button class="primary" id="pw-save" type="button">Save password</button>
+  <button id="pw-cancel" type="button" class="ghost">Cancel</button>
+</div></div>
+
+<div id="thread-modal" class="overlay" style="display:none"><div class="box wide">
+  <h2>Thread</h2><div id="thread-body"></div>
+  <div class="thread-send"><textarea id="thread-in" rows="1" placeholder="Reply in this thread&hellip;" autocomplete="off" maxlength="10000"></textarea><button class="primary" id="thread-send" type="button">Send</button></div>
+  <button id="thread-close" type="button" class="ghost">Close</button>
+</div></div>
+
+<div id="share-modal" class="overlay" style="display:none"><div class="box">
+  <h2>Share</h2><p id="share-note">Send this message to another app.</p>
+  <div id="share-body"></div>
+  <button id="share-close" type="button" class="ghost">Close</button>
+</div></div>
+
+<div id="vid-modal" class="overlay" style="display:none"><div class="box video">
+  <video id="vid" controls playsinline></video>
+  <button id="vid-close" type="button" class="ghost">Close</button>
+</div></div>
+
+<div id="portal" style="display:none">
+  <aside class="p-rail"><div class="p-brand"><svg class="ic"><use href="#i-shield"/></svg> Admin Portal</div><nav id="p-nav"></nav><button id="p-exit" type="button" class="p-btn" style="margin-top:auto">&larr; Exit portal</button></aside>
+  <main class="p-main"><div id="p-body"></div></main>
+</div>
+
+<div id="drawer-bg"></div>
+<aside id="drawer" aria-label="Menu"></aside>
+<div id="toasts"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/ethcal.js"></script>
+<script src="/files.js"></script>
+<script src="/app.js"></script>
+<script src="/helpdesk.js"></script>
+</body>
+</html>

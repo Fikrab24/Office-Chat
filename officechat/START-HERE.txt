@@ -1,0 +1,20 @@
+OFFICE CONNECT 2.2.1 - START HERE
+==================================
+
+This folder is the complete, ready-to-deploy application (no internet needed, no data files inside).
+
+UPGRADE THE EXISTING SERVER (data is kept)
+  1. Run a backup (.\backup-chat.ps1) or copy the old C:\officechat folder somewhere safe.
+  2. PowerShell as administrator:  Stop-ScheduledTask -TaskName OfficeChat      (ignore an error if it does not exist yet)
+  3. Copy the contents of this folder over C:\officechat  (choose "replace" when asked).
+  4. cd C:\officechat
+     powershell -ExecutionPolicy Bypass -File .\install-service.ps1
+  5. powershell -ExecutionPolicy Bypass -File .\check-office-connect.ps1      -> everything [ OK ]
+  6. RESTART THE SERVER. Wait 2 minutes. Run check-office-connect.ps1 again. It must be [ OK ] without anyone logging in.
+
+ALREADY RUNNING 2.2.0?  Only the 5 files of the patch changed (see PATCH-2.2.1 zip): stop the task, copy them, start the task.
+
+Library, chat uploads and backups are stored on D:  (D:\OfficeChat\library, D:\OfficeChat\uploads, D:\OfficeConnect\Backups).
+Node.js 20.11+ must be installed for ALL users (nodejs.org LTS).
+
+Full guide: docs\DEPLOYMENT.md      Test results: docs\VALIDATION.md      Android app: docs\ANDROID.md
