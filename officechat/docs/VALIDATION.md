@@ -1,6 +1,6 @@
 # Validation (what was actually checked)
 
-Run everything with `npm ci && npm test` (about 3 minutes). `npm run test:load` runs the load test (Linux/macOS).
+Use Node.js 22.19 or newer. Run `npm ci && npm test`; `npm run test:load` runs the load test (Linux/macOS). The repository does not contain `node_modules`, so installing dependencies requires npm registry access.
 
 | Area | Checks | What it proves |
 |---|---|---|
@@ -29,6 +29,6 @@ Also done during review: ESLint `no-undef` on the server and all browser scripts
 6. Stray `public/index_2.html` removed; the retired Android signing key replaced.
 
 ## Not verified (do these before the wide rollout)
-- The scripts were not run on Windows itself (PowerShell 5.1, real Task Scheduler). Do the restart test in `docs/DEPLOYMENT.md`.
-- The Android app was not run on a real phone.
-- Behaviour with many hundreds of simultaneous users or a failing disk.
+- The scripts have not been independently run on the target Windows server with its real Task Scheduler and PowerShell version. Do the restart test in `docs/DEPLOYMENT.md`.
+- The project owner reports that the APK was installed and exercised on a physical Android phone, with an installation/use recording available. This is owner-reported evidence; it has not been independently reproduced in this review.
+- Behaviour with many hundreds of simultaneous users, a failing disk, and full backup/restore recovery on the production host.
