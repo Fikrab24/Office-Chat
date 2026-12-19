@@ -37,7 +37,7 @@ Office Connect brings team messaging, department communication, an IT Help Desk,
 
 Office Connect is an internal office platform with a Node.js server and browser-based user interface. It combines real-time communication and practical IT support workflows in one place.
 
-The primary application package is located in **`officechat/`**. Repository-level folders such as `android/`, `client/`, and `docs/` provide top-level copies of the corresponding project resources; the `officechat/` directory contains the complete deployable application package, including its server, web assets, scripts, tests, and documentation.
+The complete application is maintained in **`officechat/`**. The repository root contains project-level files, the main README, the Windows desktop executable, and the GitHub Actions workflow. Keeping the application in one clearly defined directory avoids maintaining duplicate source, documentation, and deployment scripts.
 
 ## Features
 
@@ -68,17 +68,17 @@ The primary application package is located in **`officechat/`**. Repository-leve
 
 | Messaging | Ethiopian calendar |
 |---|---|
-| ![Office Connect messaging](docs/screenshots/01-chat.png) | ![Ethiopian calendar](docs/screenshots/02-ethiopian-calendar.png) |
+| ![Office Connect messaging](officechat/docs/screenshots/01-chat.png) | ![Ethiopian calendar](officechat/docs/screenshots/02-ethiopian-calendar.png) |
 
 | IT Help Desk | Submit a request |
 |---|---|
-| ![Help Desk home](docs/screenshots/03-helpdesk-home.png) | ![Help Desk request](docs/screenshots/05-new-request.png) |
+| ![Help Desk home](officechat/docs/screenshots/03-helpdesk-home.png) | ![Help Desk request](officechat/docs/screenshots/05-new-request.png) |
 
 | IT Library | Mobile experience |
 |---|---|
-| ![IT Library](docs/screenshots/06-library.png) | ![Office Connect on a phone](docs/screenshots/08-phone.png) |
+| ![IT Library](officechat/docs/screenshots/06-library.png) | ![Office Connect on a phone](officechat/docs/screenshots/08-phone.png) |
 
-More screenshots are available in [docs/screenshots/](docs/screenshots/).
+More screenshots are available in [officechat/docs/screenshots/](officechat/docs/screenshots/).
 
 ## Technology stack
 
@@ -138,49 +138,15 @@ The following tree reflects the files and folders currently tracked in this GitH
 Office-Chat/
 ├── .github/
 │   └── workflows/
-│       └── test.yml                 # GitHub Actions test workflow
+│       └── test.yml                 # CI: install, syntax-check, and test
 ├── .gitattributes
 ├── .gitignore
 ├── CHANGELOG.md
 ├── DEPLOYMENT-CHANGES.txt
 ├── OfficeConnect.exe                # Windows desktop executable
-├── README.md                        # This project overview
-│
-├── android/                         # Repository-level Android source copy
-│   ├── AndroidManifest.xml
-│   ├── build-apk.sh
-│   ├── res/                          # Launcher and notification icons
-│   └── src/com/officeconnect/chat/
-│       ├── KeepAliveService.java
-│       ├── MainActivity.java
-│       └── Notifier.java
-│
-├── client/                          # Repository-level Windows client resources
-│   ├── OfficeConnect.cs.template
-│   ├── README-CLIENT.txt
-│   ├── build-client.bat
-│   └── make-client.js
-│
-├── docs/                            # Repository-level documentation and images
-│   ├── ANDROID.md
-│   ├── ARCHITECTURE.md
-│   ├── DEPLOYMENT.md
-│   ├── PROJECT-SUMMARY.md
-│   ├── VALIDATION.md
-│   └── screenshots/
-│
-├── backup-chat.ps1
-├── check-office-connect.ps1
-├── install-service.ps1
-│
-└── officechat/                      # Complete application package (main project)
-    ├── .github/workflows/
-    │   └── test.yml
-    ├── .gitattributes
-    ├── .gitignore
-    ├── CHANGELOG.md
-    ├── DEPLOYMENT-CHANGES.txt
-    ├── README.md                    # Package-specific README
+├── README.md                        # Main project documentation
+└── officechat/                      # Main application package
+    ├── README.md                    # Package-specific overview
     ├── README-DEPLOY.md
     ├── README-PATCH.txt
     ├── README-UPDATE.md
@@ -188,8 +154,27 @@ Office-Chat/
     ├── START-HERE.txt
     ├── VALIDATION.txt
     ├── Repair-OfficeConnect.ps1
-    │
-    ├── android/                     # Android app source and APK build
+    ├── .gitattributes
+    ├── .gitignore
+    ├── CHANGELOG.md
+    ├── DEPLOYMENT-CHANGES.txt
+    ├── package.json                 # Dependencies and npm scripts
+    ├── package-lock.json
+    ├── server.js                    # Node.js / Express / Socket.IO server
+    ├── public/                      # Browser UI, PWA, and Android APK
+    │   ├── app.js
+    │   ├── files.js
+    │   ├── helpdesk.js
+    │   ├── ethcal.js
+    │   ├── styles.css
+    │   ├── index.html
+    │   ├── index_2.html
+    │   ├── offline.html
+    │   ├── manifest.webmanifest
+    │   ├── sw.js
+    │   ├── icon and favicon assets
+    │   └── app/OfficeConnect.apk
+    ├── android/                     # Android source and APK build script
     │   ├── AndroidManifest.xml
     │   ├── build-apk.sh
     │   ├── res/
@@ -197,70 +182,32 @@ Office-Chat/
     │       ├── KeepAliveService.java
     │       ├── MainActivity.java
     │       └── Notifier.java
-    │
-    ├── client/                      # Windows desktop client build resources
+    ├── client/                      # Windows client template and build tools
     │   ├── OfficeConnect.cs.template
     │   ├── README-CLIENT.txt
     │   ├── build-client.bat
     │   └── make-client.js
-    │
-    ├── docs/
+    ├── docs/                        # Technical documentation and screenshots
     │   ├── ANDROID.md
     │   ├── ARCHITECTURE.md
     │   ├── DEPLOYMENT.md
     │   ├── PROJECT-SUMMARY.md
     │   ├── VALIDATION.md
     │   └── screenshots/
-    │
-    ├── public/                      # Browser application and static assets
-    │   ├── app.js                   # Main client-side application
-    │   ├── files.js                 # File upload/download interface
-    │   ├── helpdesk.js              # Help Desk interface
-    │   ├── ethcal.js                # Ethiopian calendar functions
-    │   ├── styles.css               # Application styling and themes
-    │   ├── index.html               # Main application page
-    │   ├── index_2.html             # Additional HTML page
-    │   ├── offline.html             # Offline fallback page
-    │   ├── manifest.webmanifest     # PWA manifest
-    │   ├── sw.js                    # Service worker
-    │   ├── favicon.png
-    │   ├── icon-192.png
-    │   ├── icon-512.png
-    │   ├── icon-maskable-512.png
-    │   ├── apple-touch-icon.png
-    │   └── app/
-    │       └── OfficeConnect.apk    # Android package distributed by the app
-    │
-    ├── tests/                       # Automated regression and validation tests
+    ├── tests/                       # Automated regression and load tests
     │   ├── lib/
     │   ├── powershell/
-    │   ├── android-bridge.test.js
-    │   ├── browser-regression.test.js
-    │   ├── delete.test.js
-    │   ├── files.test.js
-    │   ├── formatting.test.js
-    │   ├── https-setup.test.js
-    │   ├── load.test.js
-    │   ├── run-all.js
-    │   ├── scripts.test.js
-    │   ├── server.test.js
-    │   ├── storage.test.js
-    │   ├── ui.test.js
-    │   └── windows-scripts.test.ps1
-    │
-    ├── package.json                 # Dependencies and npm scripts
-    ├── package-lock.json
-    ├── server.js                    # Main Node.js backend
-    ├── install-service.ps1          # Windows scheduled-task installer
-    ├── start-office-chat.cmd        # Command Prompt launcher
-    ├── start-office-chat.ps1        # Server startup/recovery launcher
-    ├── uninstall-service.ps1        # Removes scheduled tasks
-    ├── setup-storage.ps1            # Configures data storage locations
-    ├── setup-https.ps1              # Local HTTPS setup
-    ├── backup-chat.ps1               # Backup utility
-    ├── restore-backup.ps1            # Restore utility
-    ├── check-office-connect.ps1     # Health and diagnostics
-    └── storage.example.json         # Example storage configuration
+    │   └── *.test.js / *.test.ps1
+    ├── install-service.ps1
+    ├── start-office-chat.cmd
+    ├── start-office-chat.ps1
+    ├── uninstall-service.ps1
+    ├── setup-storage.ps1
+    ├── setup-https.ps1
+    ├── backup-chat.ps1
+    ├── restore-backup.ps1
+    ├── check-office-connect.ps1
+    └── storage.example.json
 ```
 
 ### Important folder guide
@@ -384,7 +331,7 @@ Optional load test:
 npm run test:load
 ```
 
-The GitHub Actions workflow is located at `officechat/.github/workflows/test.yml` (and a repository-level workflow copy is also present). Check the **Actions** tab for the result of the latest workflow run.
+The GitHub Actions workflow is located at `.github/workflows/test.yml` and runs the Node.js checks from the `officechat/` application directory. Check the **Actions** tab for the result of the latest workflow run.
 
 See [Validation notes](officechat/docs/VALIDATION.md) for the project's documented test scope and known limitations.
 
