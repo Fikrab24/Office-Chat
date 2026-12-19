@@ -1,7 +1,9 @@
-# Office Connect
-
-**Private, self-hosted communication and IT service workspace for office networks.**
-
+<div align="center">
+  <img src="officechat/public/icon-192.png" alt="Office Connect Logo" width="84" height="84" />
+  <h1>Office Connect</h1>
+  <p><strong>Self-hosted LAN team messaging, IT helpdesk ticketing, and workplace coordination platform.</strong></p>
+  <br />
+</div>
 Office Connect brings team messaging, department communication, an IT Help Desk, and a shared IT Library into one platform hosted on a Windows PC or server. Staff can connect from a web browser, an installable web app, the Android companion app, or the Windows desktop client.
 
 > **Deployment model:** one office, one server, one local communication platform. The application is designed for use on an organization's LAN and does not require an external cloud service for its core operation.
