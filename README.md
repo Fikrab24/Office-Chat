@@ -68,7 +68,7 @@ The complete application is maintained in **`officechat/`**. The repository root
 | 🖥️ Desktop & Web Walkthrough | 📱 Android Companion App |
 | :---: | :---: |
 | ![Desktop Walkthrough](officechat/docs/screenshots/01-chat.png) | ![Android Companion App](officechat/docs/screenshots/08-phone.png) |
-| **[▶️ Watch Desktop Demo](https://youtu.be)** | **[▶️ Watch Mobile Demo](https://youtube.com)** |
+| **[▶️ Watch Desktop Demo](https://youtu.be/QjpHVBXb9Wc)** | **[▶️ Watch Mobile Demo](https://youtube.com/shorts/e3gdxuPjjes)** |
 
 ---
 
