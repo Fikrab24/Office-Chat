@@ -1,11 +1,13 @@
 {
   "name": "office-connect",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "private": true,
   "description": "Office Connect: LAN chat, IT help desk and IT library for the office (Windows server, browsers and Android app)",
   "main": "server.js",
   "license": "UNLICENSED",
-  "engines": { "node": ">=20.11.0" },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "start": "node server.js",
     "check": "node --check server.js && node --check public/app.js && node --check public/sw.js && node --check public/helpdesk.js && node --check public/files.js && node --check public/ethcal.js",
