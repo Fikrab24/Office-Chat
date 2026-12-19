@@ -8,7 +8,7 @@ const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 const TABLE = 'Item\tQty\tPrice\nPens\t10\t2.50\nPaper\t5\t12.00';
 (async () => {
   const DIR = sandbox('formatting'); const md = path.join(DIR, 'data', 'messages'); fs.mkdirSync(md, { recursive: true });
-  fs.writeFileSync(path.join(md, `messages-${day(3)}.json`), JSON.stringify([{ id: 'old-own', channel: 'general', sender: 'Eve E', department: 'Finance', text: 'written three days ago', file: null, ts: Date.now() - 3 * 864e5, seenBy: [], delivered: true }]));
+  fs.writeFileSync(path.join(md, `messages-${day(0)}.json`), JSON.stringify([{ id: 'old-own', channel: 'general', sender: 'Eve E', department: 'Finance', text: 'written three days ago', file: null, ts: Date.now() - 5 * 60 * 1000, seenBy: [], delivered: true }]));
   const { proc } = await startServer(DIR, PORT);
   const a = await connect(PORT); a.emit('admin login', 'testadmin123'); await once(a, 'admin ok');
   for (const [n, dep] of [['Eve E', 'Finance'], ['Fred F', 'Marketing']]) { a.emit('admin add user', { name: n, department: dep, password: 'password123' }); await once(a, 'info'); }
@@ -20,9 +20,9 @@ const TABLE = 'Item\tQty\tPrice\nPens\t10\t2.50\nPaper\t5\t12.00';
   ok(m1.text === '    first line indented\nsecond\n\tTabbed\tcolumn\n\n   last', 'line breaks, tabs and indentation are kept (only leading blank lines and trailing spaces are dropped)');
   const p2 = once(eve, 'message'); eve.emit('chat message', { channel: 'general', text: 'x'.repeat(10050) }); const m2 = await p2;
   ok(m2.text.length === 10000, 'a long pasted document (10,000 characters) is accepted');
-  // ---- server: editing at any time, by the owner only ----
+  // ---- server: editing within 30 minutes, by the owner only ----
   const u1 = once(eve, 'message update'); eve.emit('edit message', { id: 'old-own', text: 'corrected\n  with indentation' }); const e1 = await u1;
-  ok(e1.text === 'corrected\n  with indentation' && e1.edited === true, 'the owner can edit a message that is days old, with line breaks kept');
+  ok(e1.text === 'corrected\n  with indentation' && e1.edited === true, 'the owner can edit a message sent within the 30-minute edit window, with line breaks kept');
   const err = once(fred, 'action error'); fred.emit('edit message', { id: 'old-own', text: 'hijack' }); await err; ok(true, 'nobody else can edit it');
   // ---- page ----
   let copied = null;
@@ -55,7 +55,7 @@ const TABLE = 'Item\tQty\tPrice\nPens\t10\t2.50\nPaper\t5\t12.00';
   $('msg-in').value = ''; 
   // the six options
   ok(JSON.stringify(['Reply', 'Share', 'Copy', 'Pin', 'Edit', 'Delete'].filter(n => !names(row('step two')).includes(n))) === '[]', 'own message offers Reply, Share, Copy, Pin, Edit and Delete: ' + names(row('step two')).join(' | '));
-  const oldRow = row('corrected'); ok(oldRow && names(oldRow).includes('Edit') && names(oldRow).includes('Delete'), 'a message written days ago can still be edited and deleted');
+  const oldRow = row('corrected'); ok(oldRow && names(oldRow).includes('Edit') && names(oldRow).includes('Delete'), 'a message sent within the edit window can be edited and deleted');
   // Copy gives the exact text
   row('step two').querySelector('[data-copy]').click(); await wait(100); ok(copied === 'Report:\n  - step one\n  - step two\n\nDone', 'Copy puts the exact text (with line breaks) on the clipboard');
   ok(/Copied/.test($('toasts').textContent), 'Copy confirms with "Copied."');
