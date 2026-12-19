@@ -22,8 +22,8 @@ One private application for internal communication and IT support, running on th
 | Administration | Admin Portal: users, departments, channels, groups, sessions, activity log, clearing messages |
 
 ## Status
-Tested: 190 automated checks (server, storage, files, browser behaviour, Android bridge, Windows scripts), a load test with 60 simultaneous sign-ins on a 150,000-message history, and a dependency audit (0 known vulnerabilities in production packages).
-Not yet done: running the Android app on real phones, and the first run of the installer on the real Windows server (the restart test in `docs/DEPLOYMENT.md` is the acceptance test).
+Reported test suite: 190 automated checks (server, storage, files, browser behaviour, Android bridge, Windows scripts), a load test with 60 simultaneous sign-ins on a 150,000-message history, and a dependency audit (0 known vulnerabilities in production packages).
+The project owner reports a successful APK installation and use on a physical Android phone, with a recording available. The Windows installer, scheduled startup, firewall and backup/restore still need acceptance testing on the actual server.
 
 ## Recommended rollout
 1. Install on the server, run the restart test, run one backup and one restore test.

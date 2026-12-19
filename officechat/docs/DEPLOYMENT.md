@@ -7,12 +7,12 @@ chat uploads and backups on the **D:** drive, and is backed up every night.
 | Item | Notes |
 |---|---|
 | Windows 10/11 or Windows Server 2016+ | always on; the installer disables sleep |
-| **Node.js 20.11 or newer, installed for ALL users** | from nodejs.org (LTS). Normally `C:\Program Files\nodejs`. A per-user install (nvm, AppData) cannot be used by the startup task; the installer detects this and tells you |
+| **Node.js 22.19 or newer, installed for ALL users** | from nodejs.org (LTS). Normally `C:\Program Files\nodejs`. A per-user install (nvm, AppData) cannot be used by the startup task; the installer detects this and tells you |
 | A **D:** drive (or other data drive) | holds the library, uploads and backups. For real protection put `backupsDir` on a different disk or a network share |
 | Administrator rights | to register the startup task |
 | (optional) a name such as `officechat.local` | for HTTPS; without it the site is `http://SERVER-IP:3000` |
 
-Internet access is **not** required: `node_modules` is included in the deployment package.
+The GitHub source repository does not include `node_modules`. A deployment bundle may include preinstalled production dependencies; otherwise the first install needs access to the npm registry for `npm ci --omit=dev`. After dependencies are installed, normal LAN operation does not require internet access.
 
 ## 2. New installation
 1. Copy the whole folder to `C:\officechat` (any folder works; the scripts use their own location).
@@ -88,4 +88,4 @@ Task **OfficeChat Backup** runs every night at 02:00.
 
 ## 9. Capacity
 Tested with 60 people signing in at once and 25 chatting, on a server holding 150,000 messages (single-core test machine): sign-in about 3 s each in
-the rush, 11 ms message delivery, 340 MB memory. An office of 20-50 daily users is well within range.
+the rush, 11 ms message delivery, 340 MB memory. These are reported project test results, not an independent production-capacity certification. Validate with a representative office pilot before broad rollout.
